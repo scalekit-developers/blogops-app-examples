@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   modules: ['@pinia/nuxt'],
   runtimeConfig: {
     scalekit: {
-      envUrl: process.env.SCALEKIT_ENV_URL || '',
+      envUrl: process.env.SCALEKIT_ENVIRONMENT_URL || '',
       clientId: process.env.SCALEKIT_CLIENT_ID || '',
       clientSecret: process.env.SCALEKIT_CLIENT_SECRET || ''
     },

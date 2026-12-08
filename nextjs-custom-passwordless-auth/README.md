@@ -83,8 +83,8 @@ Below are screenshots of the main flows:
 1. **Clone the repo:**
 
  ```bash
- git clone <repo-url>
- cd nextjs-passwordless-auth
+ git clone https://github.com/scalekit-developers/blogops-app-examples.git
+ cd blogops-app-examples/nextjs-custom-passwordless-auth
  ```
 
 2. **Install dependencies:**

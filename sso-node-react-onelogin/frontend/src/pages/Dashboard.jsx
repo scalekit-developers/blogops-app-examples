@@ -226,7 +226,7 @@ const Dashboard = () => {
         </div>
 
         <div className="dashboard-footer">
-          <p>Successfully authenticated via ScaleKit SSO • {new Date().getFullYear()}</p>
+          <p>Successfully authenticated via Scalekit SSO • {new Date().getFullYear()}</p>
         </div>
       </main>
     </div>

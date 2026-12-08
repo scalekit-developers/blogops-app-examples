@@ -149,7 +149,7 @@ const Login = () => {
                         Overview
                     </a>
                     <a
-                        href="https://docs.scalekit.com/scim/quickstart"
+                        href="https://docs.scalekit.com/directory/scim/quickstart/"
                         style={styles.link}
                         onMouseOver={(e) => (e.target.style.color = styles.linkHover.color)}
                         onMouseOut={(e) => (e.target.style.color = styles.link.color)}
@@ -159,7 +159,7 @@ const Login = () => {
                         Authentication
                     </a>
                     <a
-                        href="https://docs.scalekit.com/integrations"
+                        href="https://docs.scalekit.com/guides/integrations/"
                         style={styles.link}
                         onMouseOver={(e) => (e.target.style.color = styles.linkHover.color)}
                         onMouseOut={(e) => (e.target.style.color = styles.link.color)}

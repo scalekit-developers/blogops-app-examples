@@ -34,6 +34,7 @@ interface VerifyBody {
   linkToken?: string;     // camelCase variant (client flexibility)
   auth_request_id?: string; // according to docs (snake_case)
   authRequestId?: string;   // camelCase variant
+  token?: string;           // generic alias, also read from the query string
 }
 
 async function handleVerify(req: NextRequest, source: 'POST' | 'GET') {

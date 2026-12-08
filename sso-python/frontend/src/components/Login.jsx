@@ -4,7 +4,7 @@ import '../styles/Login.css';
 
 function Login() {
   useEffect(() => {
-    document.title = "Login | ScaleKit Enterprise SSO";
+    document.title = "Login | Scalekit Enterprise SSO";
   }, []);
 
   const [loading, setLoading] = useState(false);
@@ -48,7 +48,7 @@ function Login() {
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <h2>ScaleKit</h2>
+            <h2>Scalekit</h2>
           </div>
 
           <div className="sidebar-section">
@@ -60,17 +60,17 @@ function Login() {
                 </a>
               </li>
               <li>
-                <a href="https://docs.scalekit.com/sso/quickstart" target="_blank" rel="noopener noreferrer">
+                <a href="https://docs.scalekit.com/authenticate/sso/add-modular-sso/" target="_blank" rel="noopener noreferrer">
                   Authentication
                 </a>
               </li>
               <li>
-                <a href="https://docs.scalekit.com/integrations" target="_blank" rel="noopener noreferrer">
+                <a href="https://docs.scalekit.com/guides/integrations/" target="_blank" rel="noopener noreferrer">
                   Integrations
                 </a>
               </li>
               <li>
-                <a href="https://docs.scalekit.com/apis" target="_blank" rel="noopener noreferrer">
+                <a href="https://docs.scalekit.com/apis/" target="_blank" rel="noopener noreferrer">
                   API Reference
                 </a>
               </li>
@@ -91,7 +91,7 @@ function Login() {
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <h1>ScaleKit SSO</h1>
+            <h1>Scalekit SSO</h1>
           </div>
 
           {loading ? (
@@ -138,7 +138,7 @@ function Login() {
               </div>
 
               <div className="login-footer">
-                <p>Secure authentication powered by ScaleKit</p>
+                <p>Secure authentication powered by Scalekit</p>
               </div>
             </div>
           )}

@@ -1,3 +1,12 @@
 packages:
   - 'client'
   - 'server'
+
+# Dependencies allowed to run install scripts (esbuild for Vite, msw for tests).
+# allowBuilds is read by pnpm 11 and later; onlyBuiltDependencies by pnpm 10.
+allowBuilds:
+  esbuild: true
+  msw: true
+onlyBuiltDependencies:
+  - esbuild
+  - msw

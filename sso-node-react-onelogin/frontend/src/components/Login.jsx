@@ -410,8 +410,8 @@ const Login = () => {
                             <div className="grid grid-cols-1 gap-4 pt-4">
                                 {[
                                     { icon: <Info className="w-5 h-5 text-blue-400" />, title: "Overview", href: "https://docs.scalekit.com/" },
-                                    { icon: <Lock className="w-5 h-5 text-blue-400" />, title: "Authentication", href: "https://docs.scalekit.com/scim/quickstart" },
-                                    { icon: <User className="w-5 h-5 text-blue-400" />, title: "Integration", href: "https://docs.scalekit.com/integrations" },
+                                    { icon: <Lock className="w-5 h-5 text-blue-400" />, title: "Authentication", href: "https://docs.scalekit.com/directory/scim/quickstart/" },
+                                    { icon: <User className="w-5 h-5 text-blue-400" />, title: "Integration", href: "https://docs.scalekit.com/guides/integrations/" },
                                 ].map((item, index) => (
                                     <a
                                         key={index}

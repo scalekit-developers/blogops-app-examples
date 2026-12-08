@@ -1,10 +1,10 @@
 # Enterprise SSO Python Example
 
-This project demonstrates a Single Sign-On (SSO) implementation using ScaleKit Authentication, FastAPI for the backend API, and React for the frontend.
+This project demonstrates a Single Sign-On (SSO) implementation using Scalekit Authentication, FastAPI for the backend API, and React for the frontend.
 
 ## Overview
 
-This application showcases how to integrate ScaleKit's authentication services to enable:
+This application showcases how to integrate Scalekit's authentication services to enable:
 
 - OAuth authentication (Google, etc.)
 - SAML-based Enterprise SSO
@@ -16,7 +16,7 @@ This application showcases how to integrate ScaleKit's authentication services t
 ```bash
 sso-python/
 ├── backend/             # FastAPI backend server
-│   ├── main.py          # Authentication endpoints and ScaleKit integration
+│   ├── main.py          # Authentication endpoints and Scalekit integration
 │   └── .env             # Environment variables (not committed to repo)
 ├── frontend/            # React frontend application
 │   ├── src/             # React components and application logic
@@ -29,7 +29,7 @@ sso-python/
 
 - **Backend**:
   - FastAPI (Python)
-  - ScaleKit Authentication SDK
+  - Scalekit Authentication SDK
   - dotenv for environment configuration
 
 - **Frontend**:
@@ -38,9 +38,9 @@ sso-python/
   - Axios for API requests
   - Vite for development and building
 
-## ScaleKit Integration
+## Scalekit Integration
 
-This application leverages ScaleKit's authentication services for:
+This application leverages Scalekit's authentication services for:
 
 1. **Authorization URL Generation**: Creates customized login flows for different providers
 2. **Authentication Code Handling**: Securely processes authentication codes
@@ -53,7 +53,7 @@ This application leverages ScaleKit's authentication services for:
 
 - Python 3.8+
 - Node.js 18+
-- ScaleKit account with configured connections
+- Scalekit account with configured connections
 - uvicorn (`pip install uvicorn`)
 
 ### Backend Setup
@@ -120,10 +120,10 @@ This application leverages ScaleKit's authentication services for:
 
 1. User clicks login button on the frontend
 2. Frontend requests login URL from backend with provider preference
-3. Backend generates an authorization URL using ScaleKit
+3. Backend generates an authorization URL using Scalekit
 4. User is redirected to the authentication provider
 5. After successful authentication, the provider redirects back with an authorization code
-6. Backend exchanges the code for tokens using ScaleKit's SDK
+6. Backend exchanges the code for tokens using Scalekit's SDK
 7. User information is extracted from the JWT token
 8. User session is established
 
@@ -136,6 +136,6 @@ This application leverages ScaleKit's authentication services for:
 
 ## Learn More
 
-- [ScaleKit Documentation](https://docs.scalekit.com)
+- [Scalekit Documentation](https://docs.scalekit.com)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
 - [React Documentation](https://react.dev/)

@@ -64,7 +64,7 @@ vue-passwordless-auth/
 ## Setup (5 Steps)
 
 1. Copy env file: `cp .env.example .env`
-2. Fill: `SCALEKIT_ENV_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, `JWT_SECRET`
+2. Fill: `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID`, `SCALEKIT_CLIENT_SECRET`, `JWT_SECRET`
 3. (Optional) Set `PASSWORDLESS_TYPE` (OTP | LINK | LINK_OTP)
 4. Install deps: `pnpm install` (or npm / yarn)
 5. Run dev: `pnpm dev` → open <http://localhost:3000>

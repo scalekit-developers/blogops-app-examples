@@ -8,7 +8,7 @@ export default defineNitroPlugin(() => {
 
   const valid = !!envUrl && !!clientId && !!clientSecret && isProbablyUrl(envUrl);
   if (!valid) {
-    scalekitInitError = 'Scalekit not configured. Set SCALEKIT_ENV_URL (full https://...), SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET.';
+    scalekitInitError = 'Scalekit not configured. Set SCALEKIT_ENVIRONMENT_URL (full https://...), SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET.';
     console.warn('[scalekit] ' + scalekitInitError);
     // Do NOT instantiate with bad values (avoids "Invalid URL" crash)
     return;
