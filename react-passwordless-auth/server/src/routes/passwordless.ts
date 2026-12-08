@@ -5,6 +5,15 @@ import { scalekit } from '../scalekitClient.js';
 import { createSession, getSessionEmail } from '../session.js';
 
 const router = Router();
+
+// SDK 2.x responses carry bigint fields and a numeric passwordlessType enum.
+// Turn them into JSON-safe numbers and the enum names the client compares against.
+const PASSWORDLESS_TYPES: Record<number, string> = { 1: 'OTP', 2: 'LINK', 3: 'LINK_OTP' };
+const toPlain = (raw: unknown): any => JSON.parse(JSON.stringify(raw, (k, v) => {
+  if (typeof v === 'bigint') return Number(v);
+  if (k === 'passwordlessType' && typeof v === 'number') return PASSWORDLESS_TYPES[v] ?? v;
+  return v;
+}));
 const authRequests = new Map<string, { email: string; expiresAt: number; passwordlessType: string }>();
 
 const sendLimiter = rateLimit({ windowMs: 60_000, limit: 2, standardHeaders: 'draft-7', legacyHeaders: false, keyGenerator: (req) => req.body?.email || req.ip });
@@ -17,8 +26,7 @@ router.post('/send', sendLimiter, async (req, res) => {
   try {
     const magiclinkAuthUri = `${process.env.APP_BASE_URL}${process.env.MAGIC_LINK_VERIFY_PATH}`;
     const raw = await scalekit.passwordless.sendPasswordlessEmail(email, { template, state, expiresIn:300, magiclinkAuthUri, templateVariables: { appName: 'DemoApp' } });
-    // Normalize in case library returns BigInt fields
-    const sendResponse = JSON.parse(JSON.stringify(raw, (_k, v) => typeof v === 'bigint' ? Number(v) : v));
+    const sendResponse = toPlain(raw);
     authRequests.set(sendResponse.authRequestId, { email, expiresAt: sendResponse.expiresAt, passwordlessType: sendResponse.passwordlessType });
     res.json({ ...sendResponse, maskedEmail: email.replace(/(^.).+(@.+)/, '$1***$2') });
   } catch (e: any) {
@@ -37,7 +45,7 @@ router.post('/resend', async (req, res) => {
   if (!parsed.success) return res.status(400).json({ error: 'INVALID_INPUT', details: parsed.error.flatten() });
   try {
     const { authRequestId } = parsed.data;
-    const resendResponse = await scalekit.passwordless.resendPasswordlessEmail(authRequestId);
+    const resendResponse = toPlain(await scalekit.passwordless.resendPasswordlessEmail(authRequestId));
     const existing = authRequests.get(authRequestId);
     if (existing) authRequests.set(authRequestId, { ...existing, expiresAt: resendResponse.expiresAt, passwordlessType: resendResponse.passwordlessType });
     res.json(resendResponse);
@@ -51,7 +59,7 @@ router.post('/verify-code', async (req, res) => {
   const { authRequestId, code } = parsed.data;
   try {
     const raw = await scalekit.passwordless.verifyPasswordlessEmail({ code }, authRequestId);
-    const verify = JSON.parse(JSON.stringify(raw, (_k,v)=> typeof v === 'bigint' ? Number(v) : v));
+    const verify = toPlain(raw);
     createSession(res, verify.email);
     res.json({ email: verify.email, passwordlessType: verify.passwordlessType });
   } catch (e: any) {
@@ -93,7 +101,7 @@ router.post('/verify-link', async (req, res) => {
   try {
     const start = Date.now();
     const raw = await scalekit.passwordless.verifyPasswordlessEmail({ linkToken }, authRequestId);
-    const verify = JSON.parse(JSON.stringify(raw, (_k,v)=> typeof v === 'bigint' ? Number(v) : v));
+    const verify = toPlain(raw);
     createSession(res, verify.email);
     verifiedLinkCache.set(linkToken, { email: verify.email, passwordlessType: verify.passwordlessType, ts: Date.now() });
     console.log('[verify-link] success', { linkToken: linkToken.slice(0,8)+'…', email: verify.email, ms: Date.now()-start });
