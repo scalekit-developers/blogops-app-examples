@@ -9,7 +9,7 @@ function Callback() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Authenticating | ScaleKit Enterprise SSO";
+    document.title = "Authenticating | Scalekit Enterprise SSO";
   }, []);
 
   useEffect(() => {

@@ -205,4 +205,4 @@ async def callback(request: Request):
 
 @app.get("/")
 async def root():
-    return {"message": "ScaleKit SSO API is running"}
+    return {"message": "Scalekit SSO API is running"}

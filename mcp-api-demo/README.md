@@ -166,6 +166,6 @@ This codebase is:
 You can extend this project with:
 - Real HTTP APIs (e.g., using Express)
 - A CLI wrapper
-- Integration with real backends or ScaleKit if needed
+- Integration with real backends or Scalekit if needed
 
 But the default state remains zero-dependency, zero-setup, and fully educational.

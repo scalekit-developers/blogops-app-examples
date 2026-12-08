@@ -20,8 +20,8 @@ End‑to‑end sample implementing email passwordless authentication (Magic Link
 ### 1. Clone & Install
 
 ```bash
-git clone <repo-url>
-cd react-passwordless-auth
+git clone https://github.com/scalekit-developers/blogops-app-examples.git
+cd blogops-app-examples/react-passwordless-auth
 pnpm install   # or npm / yarn (uses a pnpm workspace)
 ```
 

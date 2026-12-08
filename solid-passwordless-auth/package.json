@@ -1,13 +1,14 @@
 {
   "name": "solid-passwordless-auth",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "solid-start dev",
     "build": "solid-start build",
     "start": "solid-start start"
   },
   "dependencies": {
-    "@scalekit-sdk/node": "latest",
+    "@scalekit-sdk/node": "^2.24.0",
   "solid-start": "^0.3.11",
   "solid-start-node": "^0.3.11",
   "solid-js": "^1.8.17",

@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@pinia/nuxt": "^0.5.1",
-  "@scalekit-sdk/node": "latest",
+  "@scalekit-sdk/node": "^2.24.0",
     "cookie": "^0.6.0",
     "jsonwebtoken": "^9.0.2",
     "nuxt": "^3.12.0",

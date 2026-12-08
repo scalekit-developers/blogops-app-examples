@@ -46,7 +46,7 @@ class ScalekitConnector:
         # Initialize Scalekit client
         # This client will handle OAuth flows and API calls to all connected services
         self.client = ScalekitClient(
-            env_url=Settings.SCALEKIT_ENV_URL,
+            env_url=Settings.SCALEKIT_ENVIRONMENT_URL,
             client_id=Settings.SCALEKIT_CLIENT_ID,
             client_secret=Settings.SCALEKIT_CLIENT_SECRET
         )
@@ -55,7 +55,7 @@ class ScalekitConnector:
         # Maps Slack user IDs to Scalekit identifiers (email, user ID, etc.)
         self.user_mappings = self._load_user_mappings()
 
-        print(f"✅ Scalekit connector initialized for {Settings.SCALEKIT_ENV_URL}")
+        print(f"✅ Scalekit connector initialized for {Settings.SCALEKIT_ENVIRONMENT_URL}")
 
     def _load_user_mappings(self) -> Dict[str, Dict[str, str]]:
         """

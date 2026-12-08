@@ -10,4 +10,4 @@ email-validator
 httpx
 pytest
 pytest-asyncio
-scalekit-sdk-python
+scalekit-sdk-python>=2.26.0,<3

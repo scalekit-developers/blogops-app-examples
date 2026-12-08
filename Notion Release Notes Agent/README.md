@@ -24,12 +24,12 @@ Create a GitHub OAuth app to allow Scalekit to access your repositories:
 1. Go to **GitHub Settings** → **Developer settings** → **OAuth Apps** → **New OAuth App**
 2. Fill in:
    - **Application name:** Scalekit Agent
-   - **Homepage URL:** <https://hey.scalekit.dev>
-   - **Authorization callback URL:** <https://hey.scalekit.dev/oauth/callback>
+   - **Homepage URL:** <https://your-env.scalekit.dev>
+   - **Authorization callback URL:** <https://your-env.scalekit.dev/oauth/callback>
 3. Click **Register application**
 4. Copy the **Client ID** and generate a **Client Secret**
 5. Add these to Scalekit:
-   - Go to <https://hey.scalekit.dev>
+   - Go to <https://your-env.scalekit.dev>
    - Navigate to **Connections** → **GitHub**
    - Add your Client ID and Client Secret
 
@@ -42,7 +42,7 @@ Connect your Slack workspace to Scalekit:
    - Your workspace ID is in the URL: `https://app.slack.com/client/T01234567/...`
    - `T01234567` is your workspace ID
 2. Install Scalekit app in Slack:
-   - Go to <https://hey.scalekit.dev>
+   - Go to <https://your-env.scalekit.dev>
    - Navigate to **Connections** → **Slack**
    - Click **Add to Slack** and authorize
 3. Get your **Slack Channel ID**:
@@ -122,7 +122,7 @@ Copy `.env.example` to `.env` and fill in:
 
 ```env
 # Scalekit (handles all OAuth for GitHub, Notion, Slack)
-SCALEKIT_ENV_URL=https://hey.scalekit.dev
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.dev
 SCALEKIT_CLIENT_ID=your_client_id
 SCALEKIT_CLIENT_SECRET=your_client_secret
 SCALEKIT_DEFAULT_IDENTIFIER=your@email.com
@@ -270,7 +270,7 @@ python polling_server.py --once  # Reprocess last 24 hours
 ## Requirements
 
 - Python 3.11+
-- Scalekit account (<https://hey.scalekit.dev>)
+- Scalekit account (<https://your-env.scalekit.dev>)
 - GitHub repository
 - Notion database
 - Slack workspace

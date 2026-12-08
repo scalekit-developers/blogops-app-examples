@@ -4,7 +4,7 @@ let client: Scalekit | undefined;
 
 export function getScalekit() {
   if (!client) {
-    const envUrl = process.env.SCALEKIT_ENV_URL!;
+    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL!;
     const id = process.env.SCALEKIT_CLIENT_ID!;
     const secret = process.env.SCALEKIT_CLIENT_SECRET!;
     if (!envUrl || !id || !secret) {

@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@scalekit-sdk/node": "^2.0.1",
+    "@scalekit-sdk/node": "^2.24.0",
     "dotenv": "^17.2.1",
     "jsonwebtoken": "^9.0.2",
     "next": "^14.2.3",
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@types/node": "24.3.0",
     "@types/react": "19.1.10",
+    "@types/swagger-ui-react": "^5.18.0",
     "typescript": "5.9.2"
   }
 }

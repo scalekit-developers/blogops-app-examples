@@ -9,7 +9,7 @@ function Dashboard() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Dashboard | ScaleKit Enterprise SSO";
+    document.title = "Dashboard | Scalekit Enterprise SSO";
   }, []);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ function Dashboard() {
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <span>ScaleKit SSO</span>
+            <span>Scalekit SSO</span>
           </div>
         </div>
 
@@ -114,7 +114,7 @@ function Dashboard() {
           <div className="welcome-card">
             <div className="welcome-text">
               <h2>Welcome back, {user.name || user.email.split('@')[0]}</h2>
-              <p>You're logged in via {user.provider || "ScaleKit SSO"}</p>
+              <p>You're logged in via {user.provider || "Scalekit SSO"}</p>
               <span className="date">{currentDate}</span>
             </div>
             <div className="welcome-decoration">
