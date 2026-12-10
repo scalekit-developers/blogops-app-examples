@@ -9,17 +9,15 @@ from fastapi.responses import JSONResponse
 from scalekit import (AuthorizationUrlOptions, CodeAuthenticationOptions,
                       ScalekitClient)
 
-# Get the absolute path to the .env file
-env_path = pathlib.Path(__file__).parent.absolute() / ".env"
+# Folder-root .env (sso-python/.env), not backend/.env.
+env_path = pathlib.Path(__file__).resolve().parent.parent / ".env"
 print(f"Looking for .env file at: {env_path}")
 
 # Load environment variables from the specified path
 load_dotenv(dotenv_path=env_path, override=True, verbose=True)
 
-# Print environment variables for debugging
 print(f"SCALEKIT_ENVIRONMENT_URL: {os.getenv('SCALEKIT_ENVIRONMENT_URL')}")
 print(f"SCALEKIT_CLIENT_ID: {os.getenv('SCALEKIT_CLIENT_ID')}")
-print(f"SCALEKIT_CLIENT_SECRET: {os.getenv('SCALEKIT_CLIENT_SECRET', 'SECRET_HIDDEN')[:10]}...")
 print(f"REDIRECT_URI: {os.getenv('REDIRECT_URI')}")
 
 # Get environment variables with validation

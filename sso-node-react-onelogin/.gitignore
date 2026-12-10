@@ -1,0 +1,3 @@
+# setup-saaskit leaves these behind
+.agents/
+skills-lock.json
