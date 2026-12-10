@@ -1,141 +1,60 @@
-# Enterprise SSO Python Example
+# Enterprise SSO: FastAPI and React
 
-This project demonstrates a Single Sign-On (SSO) implementation using Scalekit Authentication, FastAPI for the backend API, and React for the frontend.
+FastAPI backend and a Vite React page that sign users in with Scalekit SSO, with Google or enterprise SAML. Scalekit handles login, so the code never stores a token.
 
-## Overview
+**Apps:** Google, SAML identity provider · **Scalekit:** SSO, sessions
 
-This application showcases how to integrate Scalekit's authentication services to enable:
+## Run it with your agent
 
-- OAuth authentication (Google, etc.)
-- SAML-based Enterprise SSO
-- JWT token handling and user info extraction
-- Simple session management
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
-## Project Structure
-
-```bash
-sso-python/
-├── backend/             # FastAPI backend server
-│   ├── main.py          # Authentication endpoints and Scalekit integration
-│   └── .env             # Environment variables (not committed to repo)
-├── frontend/            # React frontend application
-│   ├── src/             # React components and application logic
-│   ├── index.html       # HTML entry point
-│   └── package.json     # Frontend dependencies
-└── README.md            # This file
+```text
+Run the Scalekit example at https://github.com/scalekit-developers/blogops-app-examples/tree/main/sso-python.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/blogops-app-examples.git` and `cd blogops-app-examples/sso-python`.
+Then install Scalekit's setup skill there with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+and follow "How to run this example" in that folder's AGENTS.md.
 ```
 
-## Technology Stack
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-- **Backend**:
-  - FastAPI (Python)
-  - Scalekit Authentication SDK
-  - dotenv for environment configuration
+**Expected result:** With real API credentials, `GET /auth/login?provider=` returns an authorize URL with no `provider` parameter. Signing in with an `@example.com` address in a development environment stops at Scalekit's SSO simulator. After you submit that form, http://localhost:3000/callback opens the dashboard. The Google button on the page adds `provider=google` and does not use the simulator.
 
-- **Frontend**:
-  - React 19
-  - React Router
-  - Axios for API requests
-  - Vite for development and building
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
 
-## Scalekit Integration
+## Prerequisites
+- Python 3.12+ and [uv](https://docs.astral.sh/uv/)
+- Node.js 18+ and npm, for the Vite page
+- A Scalekit account, development environment
 
-This application leverages Scalekit's authentication services for:
+## Run it yourself
+Clone the repo:
 
-1. **Authorization URL Generation**: Creates customized login flows for different providers
-2. **Authentication Code Handling**: Securely processes authentication codes
-3. **User Information Extraction**: Parses JWT tokens to retrieve user details
-4. **Enterprise SSO**: Supports SAML-based authentication for enterprise connections
+```bash
+git clone https://github.com/scalekit-developers/blogops-app-examples.git
+cd blogops-app-examples/sso-python
+```
 
-## Getting Started
+1. In the Scalekit dashboard, add `http://localhost:3000/callback` under Authentication → Redirect URLs.
+2. Copy the env file and paste the three `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID` and `SCALEKIT_CLIENT_SECRET` values. Leave `SCALEKIT_CONNECTION_ID` and `SCALEKIT_ORGANIZATION_ID` empty unless you use `provider=saml`. Leave `REDIRECT_URI` at `http://localhost:3000/callback`.
 
-### Prerequisites
+```bash
+cp .env.example .env
+uv sync
+npm install --prefix frontend
+uv run uvicorn --app-dir backend main:app --host 127.0.0.1 --port 8000
+```
 
-- Python 3.8+
-- Node.js 18+
-- Scalekit account with configured connections
-- uvicorn (`pip install uvicorn`)
+3. In another terminal, from `frontend/`, run `npm run dev` and open http://localhost:3000.
 
-### Backend Setup
+The redirect URI is `http://localhost:3000/callback` because `frontend/vite.config.js` sets port 3000 and `frontend/src/App.jsx` serves `/callback`. That page reads the `code` query parameter and calls `http://localhost:8000/auth/callback`. The API path is not the redirect URI.
 
-1. Navigate to the backend directory:
+## How it works
 
-   ```bash
-   cd backend
-   ```
+1. The React page requests an authorize URL from `GET /auth/login`.
+2. Google sends `provider=google`. Enterprise SAML sends `provider=saml`, which needs both ids.
+3. Scalekit returns the browser to `http://localhost:3000/callback`.
+4. The page sends the code to the API, stores the profile, and opens the dashboard.
 
-2. Create a virtual environment:
-
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: .venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   uv pip install -r pyproject.toml
-   ```
-
-4. Create a `.env` file in the backend directory with the following variables:
-
-   ```bash
-   SCALEKIT_ENVIRONMENT_URL=your_environment_url
-   SCALEKIT_CLIENT_ID=your_client_id
-   SCALEKIT_CLIENT_SECRET=your_client_secret
-   SCALEKIT_CONNECTION_ID=your_connection_id  # For SAML authentication
-   SCALEKIT_ORGANIZATION_ID=your_org_id       # For SAML authentication
-   REDIRECT_URI=http://localhost:5173/callback
-   ```
-
-5. Start the backend server:
-
-   ```bash
-   uvicorn main:app --reload
-   ```
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open your browser and navigate to <http://localhost:3000>
-
-## Authentication Flow
-
-1. User clicks login button on the frontend
-2. Frontend requests login URL from backend with provider preference
-3. Backend generates an authorization URL using Scalekit
-4. User is redirected to the authentication provider
-5. After successful authentication, the provider redirects back with an authorization code
-6. Backend exchanges the code for tokens using Scalekit's SDK
-7. User information is extracted from the JWT token
-8. User session is established
-
-## Security Considerations
-
-- JWT tokens are processed server-side to prevent token leakage
-- Authorization codes are validated and used only once
-- Environment variables are used for sensitive configuration
-- CORS is configured to allow only specified origins
-
-## Learn More
-
-- [Scalekit Documentation](https://docs.scalekit.com)
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [React Documentation](https://react.dev/)
+`backend/main.py` builds the Scalekit client at import. That call fetches a token, so the process exits when the three `SCALEKIT_` values are still the samples.
