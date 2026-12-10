@@ -1,5 +1,5 @@
 {
-    "name": "sso-node-react-pingidentity",
+    "name": "sso-node-react-onelogin",
     "version": "1.0.0",
     "description": "Full stack SSO application",
     "main": "index.js",
