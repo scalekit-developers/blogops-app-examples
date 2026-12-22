@@ -1,94 +1,59 @@
-# Node.js with React Tutorial: Single Sign-On (SSO) with Ping Identity
+# Node.js with React: SSO with Ping Identity
 
-This project enables **Single Sign-On (SSO) authentication** using **Ping Identity**, allowing users to securely access multiple applications with a single login. It integrates a **React.js frontend** for user authentication and a **Node.js backend** for handling authentication requests and token validation.
+React login page and an Express backend that sign users in with Scalekit SSO, with Ping Identity as the enterprise identity provider. Scalekit handles login, so the code never stores a token.
 
-## Project Overview
+**Apps:** Ping Identity · **Scalekit:** SSO, sessions
 
-This project provides a complete **Single Sign-On (SSO) authentication system** using **Ping Identity** as the Identity Provider (IdP). It consists of:
+## Run it with your agent
 
-- **Frontend (React.js)**: A user-friendly login interface that allows users to authenticate using **Social Login (Google, Ping Identity)** or **Enterprise SAML**. Runs on **port 3000**.
-- **Backend (Node.js)**: Handles authentication requests, integrates with Ping Identity, and processes user authentication tokens securely. Runs on **port 3001**.
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
-By following this guide, you will set up an end-to-end authentication flow where users can sign in once and access multiple applications securely using **SSO with Ping Identity**.
+```text
+Run the Scalekit example at https://github.com/scalekit-developers/blogops-app-examples/tree/main/sso-node-react-pingidentity.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/blogops-app-examples.git` and `cd blogops-app-examples/sso-node-react-pingidentity`.
+Then install Scalekit's setup skill there with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+and follow "How to run this example" in that folder's AGENTS.md.
+```
+
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
+
+**Expected result:** `POST /login` returns an authorize URL. Opening http://localhost:3000 and choosing Enterprise SAML stops at Scalekit's SSO simulator when you sign in with an `@example.com` address in a development environment. After you submit that form, the app opens `/dashboard`. A live Ping Identity app is a later step, not this first run.
+
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
+
+## Prerequisites
+- Node.js and npm ([nodejs.org](https://nodejs.org/))
+- A Scalekit account, development environment
+- Ping Identity, only when you leave the simulator: [PingOne SSO](https://docs.pingidentity.com/pingone/getting_started_with_pingone/p1_p1sso_start.html)
+
+## Run it yourself
+Clone the repo:
+
+```bash
+git clone https://github.com/scalekit-developers/blogops-app-examples.git
+cd blogops-app-examples/sso-node-react-pingidentity
+```
+
+1. In the Scalekit dashboard, add `http://localhost:3000/callback` under Authentication → Redirect URLs. The backend hard-codes that URI.
+2. Copy the env file and paste the three `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID` and `SCALEKIT_CLIENT_SECRET` values. Leave `SCALEKIT_CONNECTION_ID` and `SCALEKIT_ORGANIZATION_ID` empty for the simulator.
+
+```bash
+cp .env.example .env
+npm run install-all
+npm start
+```
+
+3. Open http://localhost:3000. Enterprise SAML posts `{"login_method":"saml"}` to http://localhost:3001/login. Sign in with any `@example.com` address. The Test Organization sends you to the SSO simulator, then the app opens `/dashboard`.
+
+## How it works
 
 ![user login flow](docs/assets/user-login-flow.png)
 
-## How It Works
+1. The React page on port 3000 offers social login or enterprise SAML.
+2. The Express backend on port 3001 asks Scalekit for an authorize URL.
+3. For a real Ping Identity app, Ping Identity verifies the user and can prompt for MFA. The simulator form replaces that on a development environment.
+4. Scalekit returns to `http://localhost:3000/callback`. The backend exchanges the code and the page opens the dashboard.
 
-### **1. User Login**
-   - The user accesses the application and selects **Social Login (Google, Ping Identity)** or **Enterprise SAML**.
-
-### **2. Authentication Request**
-   - The **frontend** sends a login request to the **Node.js backend**, which redirects the user to **Ping Identity** for authentication.
-
-### **3. Identity Verification with MFA**
-   - Ping Identity authenticates the user by verifying their **username and password**.
-   - The system then prompts the user for **Multi-Factor Authentication (MFA)** to enhance security.
-   - The user enters the **MFA code** received via their chosen method (e.g., SMS, authenticator app).
-
-### **4. Token Validation & Session Creation**
-   - After successful authentication, Ping Identity returns a **secure authentication token**.
-   - The **backend validates** the token using the **Scalekit SDK**, verifies user permissions, and creates a session.
-
-### **5. Access Granted**
-   - The user is redirected to the application with **SSO-enabled access** to all linked services.
-
-By implementing this process, the project ensures a **secure, scalable, and seamless** SSO experience, making authentication easier and more efficient.
-
-## Prerequisites
-
-If Node.js and npm are not installed, download and install them from [Node.js official website](https://nodejs.org/).
-Ensure that you have **Node.js** and **npm** installed on your system. You can verify the installation using the following commands:
-
-```sh
-node -v && npm -v
-```
-
-## Technology Stack
-
-- **React.js**: Frontend framework for building the user authentication interface.
-- **Node.js & Express**: Backend server for processing authentication requests.
-- **Ping Identity**: Identity Provider (IdP) that manages user authentication and token issuance.
-- **SAML & OAuth2**: Authentication protocols for secure user login and token validation.
-- **Scalekit SDK**: Facilitates secure integration between the application and Ping Identity.
-
-## Setup Instructions
-
-### **Clone the Repository**
-
-```sh
-git clone https://github.com/scalekit-developers/blogops-app-examples.git && cd blogops-app-examples/sso-node-react-pingidentity
-```
-
-### **Follow these steps to set up the server:**
-
-### 1. Set up the environment:
-
-```sh
-cp backend/.env.example backend/.env
-```
-
-Add the following credentials in the `.env` file:
-
-```sh
-SCALEKIT_ENVIRONMENT_URL=
-SCALEKIT_CLIENT_ID=
-SCALEKIT_CLIENT_SECRET=
-```
-
-### 2. Install the dependencies and start the servers:
-
-```sh
-npm run install-all && npm start
-```
-
-## **Running the Project**
-
-Once both the frontend and backend are running:
-
-1. Open http://localhost:3000 in your browser.
-2. Click on **Social Login** or **Enterprise SAML**.
-3. You'll be redirected to **Ping Identity** for authentication.
-4. After entering your **username and password**, the system will prompt for **MFA verification**.
-5. Enter the **MFA code** received via your authentication method.
-6. Once verified, **Scalekit** processes the authentication token and redirects you to the main application with **SSO-enabled access**.
+The backend is Express in TypeScript, started with Bun. The session secret in the sample is the hard-coded string `keyboard cat`.

@@ -1,5 +1,5 @@
 {
-    "name": "sso-node-react-pingidentity",
+    "name": "sso-node-react-onelogin",
     "version": "1.0.0",
     "description": "Full stack SSO application",
     "main": "index.js",
@@ -7,6 +7,7 @@
         "start": "concurrently \"npm run server\" \"npm run client\"",
         "server": "cd backend && npm start",
         "client": "cd frontend && npm start",
+        "build": "cd frontend && npm run build",
         "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install"
     },
     "devDependencies": {
